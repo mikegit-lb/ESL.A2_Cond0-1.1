@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>If Clauses Type 0 and Type 1 | A2 ESL Lesson</title>
+  <style>
+    :root{
+      --navy:#07111f;
+      --navy-2:#0d1b2f;
+      --blue:#4da3ff;
+      --blue-soft:#e8f3ff;
+      --gold:#c7a86d;
+      --gold-soft:#fff4d8;
+      --white:#ffffff;
+      --gray:#f3f6fa;
+      --text:#172033;
+      --muted:#5d697d;
+      --green:#1f9d55;
+      --red:#d64545;
+      --purple:#7b61ff;
+      --shadow:0 12px 34px rgba(7,17,31,.12);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height:1.62;
+      color:var(--text);
+      background:linear-gradient(180deg,#f7fbff 0%,#eef4fb 44%,#f8fafc 100%);
+    }
+    a{color:inherit}
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:20;
+      background:rgba(7,17,31,.94);
+      color:#fff;
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .topbar-inner{
+      max-width:1180px;
+      margin:0 auto;
+      padding:10px 18px;
+      display:flex;
+      align-items:center;
+      gap:14px;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    .mini-brand{font-weight:800;letter-spacing:.3px;display:flex;gap:8px;align-items:center}
+    .progress-wrap{display:flex;align-items:center;gap:10px;min-width:280px;flex:1;justify-content:flex-end}
+    .progress-track{height:10px;background:rgba(255,255,255,.16);border-radius:99px;overflow:hidden;min-width:170px;max-width:360px;flex:1}
+    .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--blue));border-radius:99px;transition:.25s}
+    .progress-count{font-size:.9rem;color:#dbe7ff;white-space:nowrap}
+    .hero{
+      background:
+        radial-gradient(circle at top left,rgba(77,163,255,.38),transparent 34%),
+        radial-gradient(circle at 75% 20%,rgba(199,168,109,.34),transparent 30%),
+        linear-gradient(135deg,var(--navy),#0a2547 72%,#123863);
+      color:#fff;
+      padding:56px 20px 36px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:after{
+      content:"if → result";
+      position:absolute;
+      right:4%;
+      bottom:-14px;
+      font-size:clamp(3rem,10vw,8rem);
+      font-weight:900;
+      opacity:.08;
+      letter-spacing:-4px;
+    }
+    .hero-inner{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+    .pill-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+    .pill{
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:999px;
+      padding:7px 12px;
+      font-size:.92rem;
+      color:#f3f7ff;
+    }
+    h1{font-size:clamp(2.2rem,5vw,4.4rem);line-height:1.02;margin:0 0 12px;letter-spacing:-2px}
+    .subtitle{font-size:clamp(1.05rem,2vw,1.35rem);max-width:850px;color:#d9e7ff;margin:0 0 22px}
+    .teacher-note-hero{
+      background:rgba(255,255,255,.12);
+      border-left:6px solid var(--gold);
+      border-radius:18px;
+      padding:16px 18px;
+      max-width:930px;
+      box-shadow:0 18px 35px rgba(0,0,0,.16);
+    }
+    .container{max-width:1180px;margin:0 auto;padding:28px 18px 70px}
+    .nav-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+      gap:10px;
+      margin:18px 0 28px;
+    }
+    .nav-grid a{
+      text-decoration:none;
+      background:#fff;
+      border:1px solid #e2e9f2;
+      border-radius:15px;
+      padding:10px 12px;
+      font-weight:700;
+      color:var(--navy);
+      box-shadow:0 8px 20px rgba(7,17,31,.06);
+      transition:.2s;
+      font-size:.94rem;
+    }
+    .nav-grid a:hover{transform:translateY(-2px);border-color:var(--blue);box-shadow:var(--shadow)}
+    section{
+      background:var(--white);
+      margin:24px 0;
+      border:1px solid #e4ebf5;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .section-head{
+      padding:24px 26px;
+      background:linear-gradient(135deg,#fff,var(--blue-soft));
+      border-bottom:1px solid #e5eef8;
+      display:flex;
+      justify-content:space-between;
+      gap:14px;
+      align-items:flex-start;
+      flex-wrap:wrap;
+    }
+    .section-head.gold{background:linear-gradient(135deg,#fff,var(--gold-soft))}
+    .section-kicker{font-size:.82rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+    .section-head.gold .section-kicker{color:#9b7b34}
+    h2{margin:0;font-size:clamp(1.45rem,2.4vw,2.15rem);line-height:1.15;color:var(--navy);letter-spacing:-.7px}
+    h3{color:var(--navy);margin:22px 0 10px;font-size:1.25rem}
+    h4{color:#10213a;margin:16px 0 7px;font-size:1.05rem}
+    .section-body{padding:24px 26px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .card{
+      background:#fff;
+      border:1px solid #e5edf6;
+      border-radius:18px;
+      padding:18px;
+      box-shadow:0 8px 18px rgba(7,17,31,.06);
+    }
+    .card.blue{background:var(--blue-soft);border-color:#cfe5ff}
+    .card.gold{background:var(--gold-soft);border-color:#f3deab}
+    .card.dark{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;border:0}
+    .card.dark h3,.card.dark h4{color:#fff}
+    .callout{
+      border-left:6px solid var(--blue);
+      background:#f5faff;
+      padding:15px 17px;
+      border-radius:15px;
+      margin:14px 0;
+    }
+    .callout.gold{border-left-color:var(--gold);background:#fff9eb}
+    .callout.warn{border-left-color:#e58b3d;background:#fff4e8}
+    .teacher-box{background:#f6f7fb;border:1px dashed #b8c5d8;border-radius:16px;padding:16px;margin:14px 0}
+    .student-box{background:#ecf7ff;border:1px solid #cbe8ff;border-radius:16px;padding:16px;margin:14px 0}
+    .tag{display:inline-block;font-size:.76rem;font-weight:900;text-transform:uppercase;letter-spacing:.08em;border-radius:999px;padding:5px 9px;margin:0 6px 6px 0;background:#edf5ff;color:#155491;border:1px solid #d7e9ff}
+    .tag.gold{background:#fff2cc;color:#7d5f17;border-color:#efd990}
+    .tag.green{background:#eaf9ef;color:#12713b;border-color:#c8efda}
+    table{width:100%;border-collapse:collapse;margin:14px 0;background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 7px 18px rgba(7,17,31,.06)}
+    th{background:var(--navy);color:#fff;text-align:left;padding:12px;font-size:.94rem}
+    td{border-bottom:1px solid #e8eef5;padding:12px;vertical-align:top}
+    tr:nth-child(even) td{background:#fbfdff}
+    .table-wrap{overflow-x:auto;margin:8px 0 18px}
+    ul,ol{padding-left:1.25rem}
+    li{margin:5px 0}
+    .example{font-weight:700;color:#0c315e;background:#eef7ff;padding:2px 7px;border-radius:8px}
+    .wrong{color:var(--red);font-weight:800}
+    .right{color:var(--green);font-weight:800}
+    .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+    button,.button{
+      border:0;
+      background:linear-gradient(135deg,var(--blue),#2878d8);
+      color:#fff;
+      padding:10px 14px;
+      border-radius:13px;
+      font-weight:800;
+      cursor:pointer;
+      box-shadow:0 10px 22px rgba(77,163,255,.28);
+      transition:.18s;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+    }
+    button:hover,.button:hover{transform:translateY(-1px);filter:saturate(1.08)}
+    button.secondary{background:linear-gradient(135deg,var(--gold),#a8853b);box-shadow:0 10px 22px rgba(199,168,109,.25)}
+    button.ghost{background:#eef3f9;color:var(--navy);box-shadow:none;border:1px solid #d6e0eb}
+    .answer{background:#f2fff7;border:1px solid #cbeed8;border-radius:15px;padding:14px;margin:12px 0;color:#113d24}
+    .answer.hidden{display:none}
+    .result{font-weight:900;margin:10px 0;padding:12px;border-radius:14px;background:#f2f6fb;border:1px solid #d8e3f0;display:none}
+    .result.show{display:block}
+    .question{
+      border:1px solid #e1e9f3;
+      border-radius:15px;
+      padding:14px;
+      margin:12px 0;
+      background:#fff;
+    }
+    .quiz-question{border-left:5px solid var(--blue)}
+    label{cursor:pointer}
+    input[type="text"], textarea, select{
+      width:100%;
+      border:1px solid #cfd9e7;
+      border-radius:12px;
+      padding:10px 11px;
+      font:inherit;
+      background:#fff;
+      margin-top:7px;
+    }
+    textarea{min-height:96px;resize:vertical}
+    .inline-options{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+    .inline-options label{background:#f4f8fd;border:1px solid #dce8f5;border-radius:999px;padding:7px 10px}
+    .grammar-note{display:none;margin-top:12px}.grammar-note.open{display:block}
+    .badge{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#111;font-weight:900;margin-right:7px}
+    .activity-card{
+      border-radius:18px;
+      padding:16px;
+      background:linear-gradient(180deg,#fff,#f8fbff);
+      border:1px solid #dde8f5;
+      position:relative;
+    }
+    .activity-card:before{
+      content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--blue);border-radius:18px 0 0 18px;
+    }
+    .role-card{background:#fffaf0;border-color:#ecd79d}.role-card:before{background:var(--gold)}
+    .mini-stat{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid #e0e8f1;border-radius:14px;padding:9px 11px;font-weight:800;color:var(--navy)}
+    .checklist label{display:flex;gap:10px;align-items:flex-start;background:#f8fbff;border:1px solid #e0eaf5;border-radius:12px;padding:10px;margin:8px 0}
+    .read-text{font-size:1.02rem;background:#fbfdff;border:1px solid #e4edf7;border-radius:18px;padding:18px}
+    .zero-highlight{background:#e8f3ff;border-bottom:2px solid var(--blue);padding:0 3px;border-radius:5px}
+    .first-highlight{background:#fff3cf;border-bottom:2px solid var(--gold);padding:0 3px;border-radius:5px}
+    .progress-section{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+    .progress-section label{display:flex;gap:9px;align-items:center;background:#fff;border:1px solid #dce6f1;border-radius:14px;padding:11px;font-weight:700}
+    .print-banner{display:none}
+    .footer{color:#58677b;text-align:center;margin-top:34px;font-size:.9rem}
+    .sticky-actions{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px;z-index:30}.sticky-actions button{box-shadow:0 14px 30px rgba(7,17,31,.2)}
+    @media (max-width:850px){
+      .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+      .section-head,.section-body{padding:20px 18px}
+      .hero{padding:42px 18px 28px}
+      .progress-wrap{justify-content:flex-start;width:100%}
+      .sticky-actions{position:static;flex-direction:row;margin:12px 0 0;justify-content:center}
+    }
+    @media print{
+      body{background:#fff;color:#000;font-size:11pt}
+      .topbar,.nav-grid,.sticky-actions,button,.btn-row,.no-print{display:none!important}
+      .hero{background:#fff;color:#000;padding:12px 0;border-bottom:2px solid #000}
+      .hero:after{display:none}
+      .subtitle,.teacher-note-hero{color:#000;background:#fff;box-shadow:none;border:1px solid #999}
+      .pill{color:#000;border:1px solid #999;background:#fff}
+      .container{padding:0;max-width:none}
+      section{box-shadow:none;border:1px solid #999;break-inside:avoid;margin:12px 0;border-radius:0}
+      .section-head{background:#fff;border-bottom:1px solid #999;padding:10px 12px}
+      .section-body{padding:10px 12px}
+      .card,.activity-card,.teacher-box,.student-box,.callout{box-shadow:none;border:1px solid #aaa;background:#fff;break-inside:avoid}
+      .answer.hidden{display:block!important}
+      .answer{border:1px solid #777;background:#fff;color:#000}
+      th{background:#eee!important;color:#000;border:1px solid #999}
+      td{border:1px solid #bbb}
+      .print-banner{display:block;border:2px solid #000;padding:8px;margin:8px 0;font-weight:700}
+      .zero-highlight,.first-highlight{background:#fff;border-bottom:1px solid #000}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="mini-brand">🔁 If Clauses A2 Lesson</div>
+      <div class="progress-wrap">
+        <span class="progress-count" id="progressText">0 / 12 stages complete</span>
+        <div class="progress-track" aria-label="Lesson progress"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <div class="pill-row">
+        <span class="pill">Level: A2</span>
+        <span class="pill">Time: 75–90 minutes</span>
+        <span class="pill">Grammar: Zero + First Conditional</span>
+        <span class="pill">Skills: Speaking • Reading • Writing • Grammar</span>
+      </div>
+      <h1>If This Happens… Conditional Sentences for Real Life</h1>
+      <p class="subtitle">A complete classroom-ready ESL lesson that helps teenagers and young adults use <strong>If Clause Type 0</strong> for facts and routines, and <strong>If Clause Type 1</strong> for real future possibilities.</p>
+      <div class="teacher-note-hero">
+        <strong>Teacher note:</strong> Keep the lesson communicative. Start with meaning: <em>always true</em> vs. <em>possible future</em>. Do not overload students with terminology before they can use the sentences in real-life situations.
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="print-banner">Printable teacher version: answer sections are visible when printed.</div>
+
+    <div class="sticky-actions no-print">
+      <button onclick="window.print()">🖨️ Print</button>
+      <button class="ghost" onclick="resetProgress()">↺ Reset Progress</button>
+    </div>
+
+    <nav class="nav-grid no-print" aria-label="Lesson navigation">
+      <a href="#objectives">1. Objectives</a><a href="#warmup">2. Warm-up</a><a href="#discovery">3. Discovery</a><a href="#grammar">4. Grammar</a><a href="#comparison">5. Comparison</a><a href="#mistakes">6. Mistakes</a><a href="#vocab">7. Vocabulary</a><a href="#practice">8. Practice</a><a href="#reading">9. Reading</a><a href="#speaking">10. Speaking</a><a href="#writing">11. Writing</a><a href="#test">12. Mini Test</a><a href="#project">13. Project</a><a href="#teacher">14. Teacher Notes</a><a href="#homework">15. Homework</a>
+    </nav>
+
+    <section id="progress">
+      <div class="section-head gold"><div><div class="section-kicker">Optional tracker</div><h2>Lesson Progress Checklist</h2></div></div>
+      <div class="section-body">
+        <p>Tick each stage as you finish. Your progress is saved in this browser.</p>
+        <div class="progress-section checklist">
+          <label><input type="checkbox" class="progress-item" data-key="warmup"> Warm-up completed</label>
+          <label><input type="checkbox" class="progress-item" data-key="discovery"> Grammar discovery completed</label>
+          <label><input type="checkbox" class="progress-item" data-key="grammar"> Grammar explanation completed</label>
+          <label><input type="checkbox" class="progress-item" data-key="mistakes"> Common mistakes corrected</label>
+          <label><input type="checkbox" class="progress-item" data-key="vocab"> Vocabulary bank studied</label>
+          <label><input type="checkbox" class="progress-item" data-key="practice1"> Practice 1 completed</label>
+          <label><input type="checkbox" class="progress-item" data-key="practice2"> Practice 2 completed</label>
+          <label><input type="checkbox" class="progress-item" data-key="practice3"> Practice 3 completed</label>
+          <label><input type="checkbox" class="progress-item" data-key="reading"> Reading completed</label>
+          <label><input type="checkbox" class="progress-item" data-key="speaking"> Speaking completed</label>
+          <label><input type="checkbox" class="progress-item" data-key="writing"> Writing completed</label>
+          <label><input type="checkbox" class="progress-item" data-key="test"> Mini test completed</label>
+        </div>
+      </div>
+    </section>
+
+    <section id="objectives">
+      <div class="section-head"><div><div class="section-kicker">Student goals</div><h2>Learning Objectives</h2></div></div>
+      <div class="section-body">
+        <p><strong>By the end of the lesson, students can:</strong></p>
+        <div class="grid-2">
+          <div class="card blue"><ul>
+            <li>explain the difference between <strong>If Clause Type 0</strong> and <strong>If Clause Type 1</strong>.</li>
+            <li>use <strong>Type 0</strong> for facts, rules, and routines.</li>
+            <li>use <strong>Type 1</strong> for real future possibilities.</li>
+          </ul></div>
+          <div class="card gold"><ul>
+            <li>form correct if-sentences with present simple and will.</li>
+            <li>ask and answer conditional questions naturally.</li>
+            <li>speak about school, health, habits, weather, technology, and future plans.</li>
+          </ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="warmup">
+      <div class="section-head gold"><div><div class="section-kicker">8–10 minutes</div><h2>Simple Warm-up: If-Life Questions</h2></div></div>
+      <div class="section-body">
+        <div class="student-box"><strong>Pair-work instructions:</strong> Work with a partner. Ask and answer the questions. Give short answers first, then add one reason or example.</div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Warm-up Questions</h3>
+            <ol>
+              <li>What happens if you don’t sleep enough?</li>
+              <li>What will you do if it rains tomorrow?</li>
+              <li>What happens if you mix red and white?</li>
+              <li>What will you do if your phone battery dies?</li>
+              <li>What happens if students forget their homework?</li>
+              <li>What will you do if you have free time this weekend?</li>
+              <li>What happens if you eat too much fast food?</li>
+              <li>What will you do if your friend invites you to a party?</li>
+            </ol>
+          </div>
+          <div class="card blue">
+            <h3>Example Answers</h3>
+            <ul>
+              <li><span class="example">If I don’t sleep enough, I feel tired.</span></li>
+              <li><span class="example">If it rains tomorrow, I will stay at home.</span></li>
+              <li><span class="example">If you mix red and white, you get pink.</span></li>
+              <li><span class="example">If my phone battery dies, I will use my friend’s phone.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="teacher-box"><strong>Teacher monitoring tips:</strong> Listen for two common problems: students using <em>will</em> after <em>if</em>, and students forgetting <em>-s</em> in present simple. Reformulate naturally: “Good idea. Say it like this: <strong>If it rains, I will stay home.</strong>”</div>
+      </div>
+    </section>
+
+    <section id="discovery">
+      <div class="section-head"><div><div class="section-kicker">Guided discovery</div><h2>Grammar Discovery: What Do You Notice?</h2></div><button class="secondary no-print" onclick="toggleAnswer('discoveryAnswers')">Show / Hide Answer Key</button></div>
+      <div class="section-body">
+        <div class="grid-2">
+          <div class="card blue">
+            <h3>Group A</h3>
+            <ol>
+              <li>If you heat water to 100°C, it boils.</li>
+              <li>If I am tired, I drink coffee.</li>
+              <li>If people eat too much sugar, they feel sick.</li>
+              <li>If students study every day, they improve faster.</li>
+              <li>If you press this button, the computer turns on.</li>
+              <li>If the weather is very cold, water freezes.</li>
+            </ol>
+          </div>
+          <div class="card gold">
+            <h3>Group B</h3>
+            <ol>
+              <li>If it rains tomorrow, I will stay home.</li>
+              <li>If I pass the exam, I will celebrate.</li>
+              <li>If she studies tonight, she will do well.</li>
+              <li>If my phone battery dies, I will charge it.</li>
+              <li>If we finish early, we will play a game.</li>
+              <li>If I have time this evening, I will call you.</li>
+            </ol>
+          </div>
+        </div>
+        <h3>Noticing Questions</h3>
+        <ol>
+          <li>Which group talks about things that are usually or always true?</li>
+          <li>Which group talks about a possible future situation?</li>
+          <li>After <strong>if</strong>, do we use present simple or will?</li>
+          <li>What verb form comes after <strong>will</strong>?</li>
+          <li>Which sentences are about facts, rules, habits, or routines?</li>
+          <li>Which sentences are about tomorrow, tonight, this evening, or later?</li>
+        </ol>
+        <div id="discoveryAnswers" class="answer hidden">
+          <strong>Answer key:</strong>
+          <ol>
+            <li>Group A.</li>
+            <li>Group B.</li>
+            <li>Present simple. Do not use <em>will</em> directly after <em>if</em> in these sentences.</li>
+            <li>Base verb: will stay, will celebrate, will call.</li>
+            <li>Group A.</li>
+            <li>Group B.</li>
+          </ol>
+          <p><strong>Discovery summary:</strong> Type 0 = real facts / always true / general truth. Type 1 = real future possibility / possible result.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="grammar">
+      <div class="section-head gold"><div><div class="section-kicker">Core grammar</div><h2>Grammar Explanation: Zero and First Conditional</h2></div></div>
+      <div class="section-body">
+        <div class="btn-row no-print">
+          <button onclick="togglePanel('zeroNote')">Expand / Collapse Zero Conditional</button>
+          <button class="secondary" onclick="togglePanel('firstNote')">Expand / Collapse First Conditional</button>
+        </div>
+        <div class="grid-2">
+          <div class="card blue">
+            <h3>Zero Conditional: If Clause Type 0</h3>
+            <p><strong>Simple meaning:</strong> Use Zero Conditional for things that are generally true. The result usually happens.</p>
+            <p><strong>Form:</strong> <span class="example">If + present simple, present simple.</span></p>
+            <p><strong>Time reference:</strong> general time, not one special future moment.</p>
+            <p><strong>Use cases:</strong> facts, science, rules, routines, habits, instructions.</p>
+            <div id="zeroNote" class="grammar-note open">
+              <h4>Examples</h4>
+              <ul>
+                <li>If you heat water, it boils.</li>
+                <li>If I am tired, I drink coffee.</li>
+                <li>If people eat too much sugar, they feel sick.</li>
+                <li>If I miss the bus, I walk to school.</li>
+                <li>If students ask questions, they learn more.</li>
+              </ul>
+              <h4>Common mistake</h4>
+              <p><span class="wrong">Wrong:</span> If you heat water, it will boils.<br><span class="right">Correct:</span> If you heat water, it boils.</p>
+            </div>
+          </div>
+          <div class="card gold">
+            <h3>First Conditional: If Clause Type 1</h3>
+            <p><strong>Simple meaning:</strong> Use First Conditional for a real possible situation in the future.</p>
+            <p><strong>Form:</strong> <span class="example">If + present simple, will + base verb.</span></p>
+            <p><strong>Time reference:</strong> future: tomorrow, later, next week, this weekend, soon.</p>
+            <p><strong>Use cases:</strong> plans, promises, warnings, offers, predictions, real future choices.</p>
+            <div id="firstNote" class="grammar-note open">
+              <h4>Examples</h4>
+              <ul>
+                <li>If it rains tomorrow, I will stay home.</li>
+                <li>If I pass the exam, I will celebrate.</li>
+                <li>If she studies tonight, she will do well.</li>
+                <li>If we leave now, we will arrive on time.</li>
+                <li>If you call me later, I will help you.</li>
+              </ul>
+              <h4>Common mistake</h4>
+              <p><span class="wrong">Wrong:</span> If it will rain tomorrow, I will stay home.<br><span class="right">Correct:</span> If it rains tomorrow, I will stay home.</p>
+            </div>
+          </div>
+        </div>
+        <div class="callout warn"><strong>Strong but simple rule:</strong> In these conditional sentences, the <strong>if-clause uses present simple</strong>. The result changes: Zero = present simple result. First = will + base verb result.</div>
+      </div>
+    </section>
+
+    <section id="comparison">
+      <div class="section-head"><div><div class="section-kicker">Compare clearly</div><h2>Zero vs First Conditional Comparison Table</h2></div></div>
+      <div class="section-body">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Grammar name</th><th>Meaning</th><th>Form</th><th>Time</th><th>Example</th><th>Student meaning</th><th>Common mistake</th></tr></thead>
+            <tbody>
+              <tr><td>Zero Conditional</td><td>Usually true</td><td>If + present, present</td><td>General</td><td>If I drink coffee at night, I can’t sleep.</td><td>This usually happens.</td><td>If I drink coffee, I will can’t sleep.</td></tr>
+              <tr><td>First Conditional</td><td>Possible future</td><td>If + present, will + base</td><td>Tonight/future</td><td>If I drink coffee tonight, I won’t sleep.</td><td>This may happen tonight.</td><td>If I will drink coffee tonight, I won’t sleep.</td></tr>
+              <tr><td>Zero Conditional</td><td>Rule</td><td>If + present, present</td><td>Always</td><td>If students are late, the teacher marks it.</td><td>This is the class rule.</td><td>If students will be late, teacher marks it.</td></tr>
+              <tr><td>First Conditional</td><td>Future warning</td><td>If + present, will + base</td><td>Later</td><td>If you are late tomorrow, you will miss the test.</td><td>This may happen tomorrow.</td><td>If you will be late tomorrow, you will miss the test.</td></tr>
+              <tr><td>Zero Conditional</td><td>Science fact</td><td>If + present, present</td><td>General</td><td>If ice gets warm, it melts.</td><td>This is always true.</td><td>If ice gets warm, it will melts.</td></tr>
+              <tr><td>First Conditional</td><td>Future plan</td><td>If + present, will + base</td><td>This weekend</td><td>If the weather is nice, we will go hiking.</td><td>This is a possible plan.</td><td>If the weather will be nice, we will go hiking.</td></tr>
+              <tr><td>Zero Conditional</td><td>Habit</td><td>If + present, present</td><td>Every time</td><td>If I feel stressed, I listen to music.</td><td>This is my habit.</td><td>If I feel stressed, I will listening music.</td></tr>
+              <tr><td>First Conditional</td><td>Future choice</td><td>If + present, will + base</td><td>After school</td><td>If I finish early, I will meet my friends.</td><td>This may happen after school.</td><td>If I finish early, I meet my friends tomorrow.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="form-table">
+      <div class="section-head gold"><div><div class="section-kicker">Sentence building</div><h2>Form Table and Comma Rules</h2></div></div>
+      <div class="section-body">
+        <div class="grid-2">
+          <div class="card blue">
+            <h3>Zero Conditional</h3>
+            <table><tr><th>Order</th><th>Structure</th><th>Example</th></tr>
+              <tr><td>If first</td><td>If + present simple, present simple.</td><td>If it rains, I stay inside.</td></tr>
+              <tr><td>Result first</td><td>Present simple + if + present simple.</td><td>I stay inside if it rains.</td></tr>
+            </table>
+          </div>
+          <div class="card gold">
+            <h3>First Conditional</h3>
+            <table><tr><th>Order</th><th>Structure</th><th>Example</th></tr>
+              <tr><td>If first</td><td>If + present simple, will + base verb.</td><td>If it rains tomorrow, I will stay inside.</td></tr>
+              <tr><td>Result first</td><td>Will + base verb + if + present simple.</td><td>I will stay inside if it rains tomorrow.</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="callout"><strong>Comma rule:</strong> Use a comma when the if-clause comes first. Do not usually use a comma when the result clause comes first.</div>
+      </div>
+    </section>
+
+    <section id="mistakes">
+      <div class="section-head"><div><div class="section-kicker">Accuracy clinic</div><h2>Fix These Common Mistakes</h2></div></div>
+      <div class="section-body">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Wrong</th><th>Correct</th><th>Why?</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td class="wrong">If it will rain, I will stay home.</td><td class="right">If it rains, I will stay home.</td><td>Use present simple after <em>if</em>.</td></tr>
+              <tr><td>2</td><td class="wrong">If I heat ice, it will melts.</td><td class="right">If I heat ice, it melts.</td><td>Zero Conditional uses present simple in both parts.</td></tr>
+              <tr><td>3</td><td class="wrong">If I am hungry, I will eats.</td><td class="right">If I am hungry, I will eat.</td><td>After <em>will</em>, use base verb.</td></tr>
+              <tr><td>4</td><td class="wrong">If people don’t sleep, they will tired.</td><td class="right">If people don’t sleep, they get tired.</td><td>Use a verb before adjective: <em>get/become/are</em>.</td></tr>
+              <tr><td>5</td><td class="wrong">If she study hard, she will pass.</td><td class="right">If she studies hard, she will pass.</td><td>Third person singular: studies.</td></tr>
+              <tr><td>6</td><td class="wrong">I will call you if I will finish.</td><td class="right">I will call you if I finish.</td><td>No <em>will</em> in the if-clause.</td></tr>
+              <tr><td>7</td><td class="wrong">If you press this button, it will turns on.</td><td class="right">If you press this button, it turns on.</td><td>Instruction/routine = Zero Conditional.</td></tr>
+              <tr><td>8</td><td class="wrong">If I see him tomorrow, I tell him.</td><td class="right">If I see him tomorrow, I will tell him.</td><td>Tomorrow = possible future result.</td></tr>
+              <tr><td>9</td><td class="wrong">If I have free time, I going to cinema.</td><td class="right">If I have free time, I go to the cinema.</td><td>Habit = present simple. Use <em>go</em>.</td></tr>
+              <tr><td>10</td><td class="wrong">If the weather is hot, people drinks water.</td><td class="right">If the weather is hot, people drink water.</td><td>Plural subject: people drink.</td></tr>
+              <tr><td>11</td><td class="wrong">If I will be late, I text you.</td><td class="right">If I am late, I will text you.</td><td>Future possibility: if + present, will + base.</td></tr>
+              <tr><td>12</td><td class="wrong">If you don’t charge your phone it dies.</td><td class="right">If you don’t charge your phone, it dies.</td><td>Add a comma when the if-clause comes first.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="vocab">
+      <div class="section-head gold"><div><div class="section-kicker">40 useful words and phrases</div><h2>Vocabulary Bank for Conditional Sentences</h2></div></div>
+      <div class="section-body">
+        <p>Students use these words to make natural Zero and First Conditional sentences.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Category</th><th>Word / phrase</th><th>Simple definition</th><th>Example conditional sentence</th></tr></thead>
+            <tbody>
+              <tr><td>Health</td><td>feel tired</td><td>have low energy</td><td>If I don’t sleep enough, I feel tired.</td></tr>
+              <tr><td>Health</td><td>get sick</td><td>become ill</td><td>If people eat bad food, they sometimes get sick.</td></tr>
+              <tr><td>Health</td><td>drink water</td><td>have water</td><td>If it is very hot, I drink more water.</td></tr>
+              <tr><td>Health</td><td>exercise</td><td>move your body for health</td><td>If I exercise every day, I feel stronger.</td></tr>
+              <tr><td>Health</td><td>take medicine</td><td>use medicine when ill</td><td>If I feel worse tomorrow, I will take medicine.</td></tr>
+              <tr><td>Health</td><td>rest</td><td>stop and relax</td><td>If I have a headache tonight, I will rest.</td></tr>
+              <tr><td>School</td><td>pass the test</td><td>get a good enough score</td><td>If she studies hard, she will pass the test.</td></tr>
+              <tr><td>School</td><td>fail the test</td><td>not pass</td><td>If students don’t study, they sometimes fail the test.</td></tr>
+              <tr><td>School</td><td>homework</td><td>work students do at home</td><td>If I finish my homework early, I will play a game.</td></tr>
+              <tr><td>School</td><td>deadline</td><td>last time to finish something</td><td>If I miss the deadline, the teacher will be angry.</td></tr>
+              <tr><td>School</td><td>improve</td><td>get better</td><td>If you practice speaking often, you improve.</td></tr>
+              <tr><td>School</td><td>pay attention</td><td>listen and watch carefully</td><td>If students pay attention, they understand faster.</td></tr>
+              <tr><td>Weather</td><td>rain</td><td>water falls from the sky</td><td>If it rains tomorrow, we will stay inside.</td></tr>
+              <tr><td>Weather</td><td>snow</td><td>white ice falls from the sky</td><td>If it snows this weekend, we will take photos.</td></tr>
+              <tr><td>Weather</td><td>sunny</td><td>with a lot of sun</td><td>If it is sunny, people wear sunglasses.</td></tr>
+              <tr><td>Weather</td><td>storm</td><td>very bad weather</td><td>If there is a storm tonight, I will close the windows.</td></tr>
+              <tr><td>Weather</td><td>cold</td><td>low temperature</td><td>If it is cold, I wear a jacket.</td></tr>
+              <tr><td>Weather</td><td>temperature</td><td>how hot or cold it is</td><td>If the temperature drops, water freezes.</td></tr>
+              <tr><td>Technology</td><td>battery dies</td><td>when your phone has no power</td><td>If my battery dies, I will call you later.</td></tr>
+              <tr><td>Technology</td><td>charge</td><td>put power into a device</td><td>If my phone is low, I charge it.</td></tr>
+              <tr><td>Technology</td><td>Wi-Fi</td><td>wireless internet</td><td>If the Wi-Fi stops, I will use mobile data.</td></tr>
+              <tr><td>Technology</td><td>log in</td><td>enter an account</td><td>If I forget my password, I can’t log in.</td></tr>
+              <tr><td>Technology</td><td>screen freezes</td><td>the screen stops working</td><td>If my screen freezes, I restart the computer.</td></tr>
+              <tr><td>Technology</td><td>download</td><td>save from the internet</td><td>If I have time tonight, I will download the app.</td></tr>
+              <tr><td>Daily habits</td><td>wake up</td><td>stop sleeping</td><td>If I wake up late, I miss breakfast.</td></tr>
+              <tr><td>Daily habits</td><td>miss the bus</td><td>not catch the bus</td><td>If I miss the bus tomorrow, I will walk.</td></tr>
+              <tr><td>Daily habits</td><td>clean my room</td><td>make my room tidy</td><td>If I finish my work, I will clean my room.</td></tr>
+              <tr><td>Daily habits</td><td>eat breakfast</td><td>have morning food</td><td>If I eat breakfast, I feel better at school.</td></tr>
+              <tr><td>Daily habits</td><td>go to bed late</td><td>sleep very late</td><td>If I go to bed late, I feel sleepy the next day.</td></tr>
+              <tr><td>Daily habits</td><td>make a plan</td><td>decide what to do</td><td>If I make a plan, I finish my tasks faster.</td></tr>
+              <tr><td>Emotions</td><td>stressed</td><td>worried and nervous</td><td>If I feel stressed, I listen to music.</td></tr>
+              <tr><td>Emotions</td><td>excited</td><td>very happy about something</td><td>If I pass the exam, I will feel excited.</td></tr>
+              <tr><td>Emotions</td><td>bored</td><td>not interested</td><td>If I am bored, I watch funny videos.</td></tr>
+              <tr><td>Emotions</td><td>angry</td><td>very unhappy about something</td><td>If people shout at me, I feel angry.</td></tr>
+              <tr><td>Emotions</td><td>nervous</td><td>worried before something</td><td>If I have a speaking test, I feel nervous.</td></tr>
+              <tr><td>Future plans</td><td>celebrate</td><td>do something happy for success</td><td>If I get a good score, I will celebrate.</td></tr>
+              <tr><td>Future plans</td><td>join a club</td><td>become part of a group</td><td>If I have free time next month, I will join a club.</td></tr>
+              <tr><td>Future plans</td><td>travel abroad</td><td>go to another country</td><td>If I save money, I will travel abroad.</td></tr>
+              <tr><td>Future plans</td><td>apply for</td><td>ask officially for a place/job/course</td><td>If I improve my English, I will apply for a summer course.</td></tr>
+              <tr><td>Future plans</td><td>save money</td><td>keep money for later</td><td>If I stop buying snacks, I will save money.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="practice">
+      <div class="section-head"><div><div class="section-kicker">Controlled practice</div><h2>Practice Activities 1–5</h2></div></div>
+      <div class="section-body">
+        <h3>Controlled Practice 1: Choose Type 0 or Type 1</h3>
+        <p>Choose <strong>A. Type 0</strong> or <strong>B. Type 1</strong>. Then check your score.</p>
+        <div id="practice1Quiz">
+          <div class="question quiz-question" data-answer="A"><strong>1.</strong> If you heat ice, it melts.<div class="inline-options"><label><input name="p1q1" type="radio" value="A"> A. Type 0</label><label><input name="p1q1" type="radio" value="B"> B. Type 1</label></div></div>
+          <div class="question quiz-question" data-answer="B"><strong>2.</strong> If I see Tom tomorrow, I will tell him.<div class="inline-options"><label><input name="p1q2" type="radio" value="A"> A. Type 0</label><label><input name="p1q2" type="radio" value="B"> B. Type 1</label></div></div>
+          <div class="question quiz-question" data-answer="A"><strong>3.</strong> If I eat too much sugar, I feel sick.<div class="inline-options"><label><input name="p1q3" type="radio" value="A"> A. Type 0</label><label><input name="p1q3" type="radio" value="B"> B. Type 1</label></div></div>
+          <div class="question quiz-question" data-answer="B"><strong>4.</strong> If it is sunny this weekend, we will have a picnic.<div class="inline-options"><label><input name="p1q4" type="radio" value="A"> A. Type 0</label><label><input name="p1q4" type="radio" value="B"> B. Type 1</label></div></div>
+          <div class="question quiz-question" data-answer="A"><strong>5.</strong> If you press the green button, the machine starts.<div class="inline-options"><label><input name="p1q5" type="radio" value="A"> A. Type 0</label><label><input name="p1q5" type="radio" value="B"> B. Type 1</label></div></div>
+          <div class="question quiz-question" data-answer="B"><strong>6.</strong> If I finish early tonight, I will watch a movie.<div class="inline-options"><label><input name="p1q6" type="radio" value="A"> A. Type 0</label><label><input name="p1q6" type="radio" value="B"> B. Type 1</label></div></div>
+          <div class="question quiz-question" data-answer="A"><strong>7.</strong> If people don’t drink water, they get thirsty.<div class="inline-options"><label><input name="p1q7" type="radio" value="A"> A. Type 0</label><label><input name="p1q7" type="radio" value="B"> B. Type 1</label></div></div>
+          <div class="question quiz-question" data-answer="B"><strong>8.</strong> If you help me, I will finish faster.<div class="inline-options"><label><input name="p1q8" type="radio" value="A"> A. Type 0</label><label><input name="p1q8" type="radio" value="B"> B. Type 1</label></div></div>
+          <div class="question quiz-question" data-answer="A"><strong>9.</strong> If I am bored, I play music.<div class="inline-options"><label><input name="p1q9" type="radio" value="A"> A. Type 0</label><label><input name="p1q9" type="radio" value="B"> B. Type 1</label></div></div>
+          <div class="question quiz-question" data-answer="B"><strong>10.</strong> If my computer breaks, I will ask for help.<div class="inline-options"><label><input name="p1q10" type="radio" value="A"> A. Type 0</label><label><input name="p1q10" type="radio" value="B"> B. Type 1</label></div></div>
+          <div class="question quiz-question" data-answer="A"><strong>11.</strong> If the traffic is bad, buses are late.<div class="inline-options"><label><input name="p1q11" type="radio" value="A"> A. Type 0</label><label><input name="p1q11" type="radio" value="B"> B. Type 1</label></div></div>
+          <div class="question quiz-question" data-answer="B"><strong>12.</strong> If she calls me later, I will answer.<div class="inline-options"><label><input name="p1q12" type="radio" value="A"> A. Type 0</label><label><input name="p1q12" type="radio" value="B"> B. Type 1</label></div></div>
+          <div class="question quiz-question" data-answer="A"><strong>13.</strong> If I forget breakfast, I get hungry before lunch.<div class="inline-options"><label><input name="p1q13" type="radio" value="A"> A. Type 0</label><label><input name="p1q13" type="radio" value="B"> B. Type 1</label></div></div>
+          <div class="question quiz-question" data-answer="B"><strong>14.</strong> If we study hard this week, we will do well on Friday.<div class="inline-options"><label><input name="p1q14" type="radio" value="A"> A. Type 0</label><label><input name="p1q14" type="radio" value="B"> B. Type 1</label></div></div>
+          <div class="question quiz-question" data-answer="A"><strong>15.</strong> If you mix blue and yellow, you get green.<div class="inline-options"><label><input name="p1q15" type="radio" value="A"> A. Type 0</label><label><input name="p1q15" type="radio" value="B"> B. Type 1</label></div></div>
+        </div>
+        <div class="btn-row"><button onclick="checkQuiz('practice1Quiz','p1Result')">Check Answers</button><button class="ghost" onclick="resetQuiz('practice1Quiz','p1Result')">Reset</button></div>
+        <div id="p1Result" class="result"></div>
+
+        <h3>Controlled Practice 2: Complete the Sentences</h3>
+        <p>Complete the gaps with the correct form. Mix Zero Conditional and First Conditional.</p>
+        <ol>
+          <li>If you ______ water to 100°C, it boils.</li>
+          <li>If I ______ free tomorrow, I will visit you.</li>
+          <li>If she studies hard, she ______ pass the test.</li>
+          <li>If people ______ too fast, they make mistakes.</li>
+          <li>If my phone battery ______, I will charge it.</li>
+          <li>If I ______ stressed, I listen to music.</li>
+          <li>If we ______ early, we will catch the bus.</li>
+          <li>If students ______ questions, they learn more.</li>
+          <li>If it ______ tonight, I will wear a coat.</li>
+          <li>If you ______ this button, the screen turns off.</li>
+          <li>If I ______ my homework, I will send it to the teacher.</li>
+          <li>If babies ______ hungry, they cry.</li>
+          <li>If you don’t charge your laptop, it ______.</li>
+          <li>If my friend ______ me, I will help her.</li>
+          <li>If I wake up late, I ______ breakfast.</li>
+          <li>If the Wi-Fi ______, I will use mobile data.</li>
+          <li>If she ______ breakfast, she feels better.</li>
+          <li>If we ______ time, we will play one more game.</li>
+          <li>If I ______ coffee at night, I can’t sleep.</li>
+          <li>If you practice every day, your English ______.</li>
+        </ol>
+        <button class="secondary no-print" onclick="toggleAnswer('p2Answers')">Show Answers</button>
+        <div id="p2Answers" class="answer hidden"><strong>Answers:</strong> 1 heat, 2 am, 3 will, 4 work/write/do things, 5 dies, 6 feel/am, 7 leave, 8 ask, 9 is cold/snows, 10 press, 11 finish, 12 are/get, 13 dies/stops, 14 calls/asks, 15 miss, 16 stops, 17 eats, 18 have, 19 drink, 20 improves.</div>
+
+        <h3>Controlled Practice 3: Correct the Mistake</h3>
+        <p>Write the correct sentence. Then reveal the answer and explanation.</p>
+        <div class="grid-3">
+          <div class="question"><strong>1.</strong> If it will rain, I will stay home.<input type="text"><button class="ghost no-print" onclick="toggleAnswer('c3a1')">Answer</button><div id="c3a1" class="answer hidden">If it rains, I will stay home. <br><em>After if, use present simple.</em></div></div>
+          <div class="question"><strong>2.</strong> If she study, she will pass.<input type="text"><button class="ghost no-print" onclick="toggleAnswer('c3a2')">Answer</button><div id="c3a2" class="answer hidden">If she studies, she will pass. <br><em>She/he/it + present simple -s.</em></div></div>
+          <div class="question"><strong>3.</strong> If I am hungry, I will eats.<input type="text"><button class="ghost no-print" onclick="toggleAnswer('c3a3')">Answer</button><div id="c3a3" class="answer hidden">If I am hungry, I will eat. <br><em>Will + base verb.</em></div></div>
+          <div class="question"><strong>4.</strong> If you heat water, it will boils.<input type="text"><button class="ghost no-print" onclick="toggleAnswer('c3a4')">Answer</button><div id="c3a4" class="answer hidden">If you heat water, it boils. <br><em>General fact = Zero Conditional.</em></div></div>
+          <div class="question"><strong>5.</strong> If people eats fast, they feel sick.<input type="text"><button class="ghost no-print" onclick="toggleAnswer('c3a5')">Answer</button><div id="c3a5" class="answer hidden">If people eat fast, they feel sick. <br><em>People = plural.</em></div></div>
+          <div class="question"><strong>6.</strong> If I see you tomorrow, I tell you.<input type="text"><button class="ghost no-print" onclick="toggleAnswer('c3a6')">Answer</button><div id="c3a6" class="answer hidden">If I see you tomorrow, I will tell you. <br><em>Tomorrow = future possibility.</em></div></div>
+          <div class="question"><strong>7.</strong> If students don’t study, they will tired.<input type="text"><button class="ghost no-print" onclick="toggleAnswer('c3a7')">Answer</button><div id="c3a7" class="answer hidden">If students don’t study, they get tired / they feel tired. <br><em>Use a verb before tired.</em></div></div>
+          <div class="question"><strong>8.</strong> I will help if I will have time.<input type="text"><button class="ghost no-print" onclick="toggleAnswer('c3a8')">Answer</button><div id="c3a8" class="answer hidden">I will help if I have time. <br><em>No will in the if-clause.</em></div></div>
+          <div class="question"><strong>9.</strong> If you don’t water plants they die.<input type="text"><button class="ghost no-print" onclick="toggleAnswer('c3a9')">Answer</button><div id="c3a9" class="answer hidden">If you don’t water plants, they die. <br><em>Add a comma when if comes first.</em></div></div>
+          <div class="question"><strong>10.</strong> If the Wi-Fi stops, I use mobile data tomorrow.<input type="text"><button class="ghost no-print" onclick="toggleAnswer('c3a10')">Answer</button><div id="c3a10" class="answer hidden">If the Wi-Fi stops tomorrow, I will use mobile data. <br><em>A specific future situation needs will in the result.</em></div></div>
+          <div class="question"><strong>11.</strong> If I have money, I bought lunch.<input type="text"><button class="ghost no-print" onclick="toggleAnswer('c3a11')">Answer</button><div id="c3a11" class="answer hidden">If I have money, I buy lunch. / If I have money tomorrow, I will buy lunch. <br><em>Choose general habit or future possibility.</em></div></div>
+          <div class="question"><strong>12.</strong> If he is late, he will misses the bus.<input type="text"><button class="ghost no-print" onclick="toggleAnswer('c3a12')">Answer</button><div id="c3a12" class="answer hidden">If he is late, he will miss the bus. <br><em>Will + base verb.</em></div></div>
+          <div class="question"><strong>13.</strong> If my screen freeze, I restart it.<input type="text"><button class="ghost no-print" onclick="toggleAnswer('c3a13')">Answer</button><div id="c3a13" class="answer hidden">If my screen freezes, I restart it. <br><em>My screen = it, so add -s.</em></div></div>
+          <div class="question"><strong>14.</strong> If I will pass, I will celebrate.<input type="text"><button class="ghost no-print" onclick="toggleAnswer('c3a14')">Answer</button><div id="c3a14" class="answer hidden">If I pass, I will celebrate. <br><em>No will after if.</em></div></div>
+          <div class="question"><strong>15.</strong> I stay home, if it rains.<input type="text"><button class="ghost no-print" onclick="toggleAnswer('c3a15')">Answer</button><div id="c3a15" class="answer hidden">I stay home if it rains. <br><em>No comma when the result comes first.</em></div></div>
+        </div>
+
+        <h3>Controlled Practice 4: Match the Clauses</h3>
+        <p>Choose the correct result clause.</p>
+        <div id="matching1" class="grid-2">
+          <div class="question">1. If you don’t water plants,<select data-answer="A"><option value="">Choose</option><option value="A">they die.</option><option value="B">I will watch a movie.</option><option value="C">we will go to the beach.</option><option value="D">I drink water.</option></select></div>
+          <div class="question">2. If I finish my homework early,<select data-answer="B"><option value="">Choose</option><option value="A">they die.</option><option value="B">I will watch a movie.</option><option value="C">water freezes.</option><option value="D">people wear coats.</option></select></div>
+          <div class="question">3. If it is sunny tomorrow,<select data-answer="C"><option value="">Choose</option><option value="A">it boils.</option><option value="B">I get sleepy.</option><option value="C">we will go to the beach.</option><option value="D">students improve.</option></select></div>
+          <div class="question">4. If I feel thirsty,<select data-answer="D"><option value="">Choose</option><option value="A">I will buy a new phone.</option><option value="B">it melts.</option><option value="C">we will miss the bus.</option><option value="D">I drink water.</option></select></div>
+          <div class="question">5. If water gets very cold,<select data-answer="C"><option value="">Choose</option><option value="A">I will call you.</option><option value="B">the class starts.</option><option value="C">it freezes.</option><option value="D">she will celebrate.</option></select></div>
+          <div class="question">6. If my phone breaks,<select data-answer="A"><option value="">Choose</option><option value="A">I will ask my dad for help.</option><option value="B">it turns green.</option><option value="C">they get pink.</option><option value="D">I go to school.</option></select></div>
+          <div class="question">7. If students practice speaking,<select data-answer="D"><option value="">Choose</option><option value="A">I will stay home.</option><option value="B">it gets dark.</option><option value="C">we will order pizza.</option><option value="D">they improve.</option></select></div>
+          <div class="question">8. If we miss the bus tomorrow,<select data-answer="C"><option value="">Choose</option><option value="A">people feel hot.</option><option value="B">I listen to music.</option><option value="C">we will take a taxi.</option><option value="D">the computer starts.</option></select></div>
+          <div class="question">9. If you mix red and white,<select data-answer="B"><option value="">Choose</option><option value="A">you will pass.</option><option value="B">you get pink.</option><option value="C">we will leave.</option><option value="D">she studies.</option></select></div>
+          <div class="question">10. If I save enough money,<select data-answer="A"><option value="">Choose</option><option value="A">I will buy a new bike.</option><option value="B">I feel tired.</option><option value="C">ice melts.</option><option value="D">people get thirsty.</option></select></div>
+          <div class="question">11. If I go to bed late,<select data-answer="B"><option value="">Choose</option><option value="A">I will travel abroad.</option><option value="B">I feel tired the next day.</option><option value="C">we will win.</option><option value="D">I will phone you.</option></select></div>
+          <div class="question">12. If our team wins tonight,<select data-answer="C"><option value="">Choose</option><option value="A">students learn more.</option><option value="B">it boils.</option><option value="C">we will celebrate.</option><option value="D">I drink coffee.</option></select></div>
+        </div>
+        <div class="btn-row"><button onclick="checkMatching('matching1','matchResult')">Check Matching</button><button class="ghost" onclick="resetMatching('matching1','matchResult')">Reset</button></div>
+        <div id="matchResult" class="result"></div>
+
+        <h3>Controlled Practice 5: Zero or First Conditional Transformation</h3>
+        <p>Change the two ideas into one conditional sentence.</p>
+        <ol>
+          <li>I don’t sleep enough. I feel tired.</li>
+          <li>Maybe it will rain tomorrow. I will take an umbrella.</li>
+          <li>You heat ice. It melts.</li>
+          <li>I finish my project tonight. I will send it to my teacher.</li>
+          <li>People eat too much sugar. They feel sick.</li>
+          <li>She misses the bus tomorrow. She will be late.</li>
+          <li>Students practice daily. They improve.</li>
+          <li>My battery dies later. I will call you from my brother’s phone.</li>
+          <li>I am bored. I watch videos.</li>
+          <li>We have time after class. We will play a game.</li>
+          <li>It is cold. People wear coats.</li>
+          <li>You forget your password. You can’t log in.</li>
+          <li>I pass my English exam. I will celebrate with my friends.</li>
+          <li>The Wi-Fi stops tonight. I will use mobile data.</li>
+          <li>I drink coffee at night. I can’t sleep.</li>
+        </ol>
+        <button class="secondary no-print" onclick="toggleAnswer('p5Answers')">Show Transformation Answers</button>
+        <div id="p5Answers" class="answer hidden"><ol>
+          <li>If I don’t sleep enough, I feel tired.</li><li>If it rains tomorrow, I will take an umbrella.</li><li>If you heat ice, it melts.</li><li>If I finish my project tonight, I will send it to my teacher.</li><li>If people eat too much sugar, they feel sick.</li><li>If she misses the bus tomorrow, she will be late.</li><li>If students practice daily, they improve.</li><li>If my battery dies later, I will call you from my brother’s phone.</li><li>If I am bored, I watch videos.</li><li>If we have time after class, we will play a game.</li><li>If it is cold, people wear coats.</li><li>If you forget your password, you can’t log in.</li><li>If I pass my English exam, I will celebrate with my friends.</li><li>If the Wi-Fi stops tonight, I will use mobile data.</li><li>If I drink coffee at night, I can’t sleep.</li>
+        </ol></div>
+      </div>
+    </section>
+
+    <section id="reading">
+      <div class="section-head gold"><div><div class="section-kicker">Integrated skills</div><h2>Reading Practice: A Healthy and Smart Week</h2></div><button class="secondary no-print" onclick="toggleAnswer('readingAnswers')">Show / Hide Reading Answer Key</button></div>
+      <div class="section-body">
+        <div class="callout"><span class="tag">Blue</span> Zero Conditional examples. <span class="tag gold">Gold</span> First Conditional examples.</div>
+        <div class="read-text">
+          <p>Leo is a busy student, but he wants to have a healthy and smart week. He knows that <span class="zero-highlight">if he sleeps only five hours, he feels tired in class</span>. He also knows that <span class="zero-highlight">if he eats breakfast, he has more energy</span>. On Monday, he makes a simple plan. <span class="first-highlight">If he wakes up early tomorrow, he will review his English notes before school</span>. <span class="first-highlight">If he has time after lunch, he will ask his teacher one question</span>.</p>
+          <p>Leo also wants to use technology better. <span class="zero-highlight">If his phone battery is low, he charges it before he leaves home</span>. <span class="zero-highlight">If the Wi-Fi stops, his online lesson does not work well</span>. So he checks his laptop every evening. <span class="first-highlight">If his computer freezes tonight, he will restart it</span>. <span class="first-highlight">If he finishes his homework early, he will watch one short video in English</span>.</p>
+          <p>The weather is important, too. <span class="zero-highlight">If it rains, the streets become wet</span>, and <span class="zero-highlight">if the weather is cold, people wear warm clothes</span>. Leo looks at the forecast. <span class="first-highlight">If it rains on Wednesday, he will take an umbrella</span>. <span class="first-highlight">If it is sunny on Saturday, he will play basketball with his friends</span>.</p>
+          <p>Leo wants to feel calm before his test. <span class="zero-highlight">If he feels stressed, he listens to quiet music</span>. <span class="zero-highlight">If students practice every day, they improve slowly but clearly</span>. He tells himself, “<span class="first-highlight">If I study for thirty minutes each night, I will feel more confident</span>. <span class="first-highlight">If I pass the test, I will celebrate with my family</span>.”</p>
+        </div>
+        <h3>True / False</h3>
+        <ol>
+          <li>Leo feels tired if he sleeps only five hours.</li>
+          <li>Leo thinks breakfast gives him less energy.</li>
+          <li>If Leo wakes up early tomorrow, he will review English notes.</li>
+          <li>If Leo finishes homework early, he will watch a long movie.</li>
+          <li>If it rains, the streets become wet.</li>
+          <li>Leo will play basketball if it is sunny on Saturday.</li>
+          <li>Leo listens to loud music if he feels stressed.</li>
+          <li>Leo will celebrate if he passes the test.</li>
+        </ol>
+        <h3>Comprehension Questions</h3>
+        <ol>
+          <li>Why does Leo want to sleep more?</li>
+          <li>What will Leo do if he has time after lunch?</li>
+          <li>What does Leo do if his phone battery is low?</li>
+          <li>What will he do if his computer freezes tonight?</li>
+          <li>What will he take if it rains on Wednesday?</li>
+          <li>What will he do if it is sunny on Saturday?</li>
+          <li>What does he do if he feels stressed?</li>
+          <li>How will Leo feel if he studies thirty minutes each night?</li>
+        </ol>
+        <h3>Grammar Noticing Questions</h3>
+        <ol>
+          <li>Find two sentences about general facts or habits.</li>
+          <li>Find two sentences about possible future situations.</li>
+          <li>What tense comes after <strong>if</strong> in the text?</li>
+          <li>Find one sentence with <strong>will</strong>.</li>
+          <li>Which sentences talk about technology?</li>
+          <li>Which sentences talk about weather?</li>
+          <li>Why is “If it rains, the streets become wet” Zero Conditional?</li>
+          <li>Why is “If it rains on Wednesday, he will take an umbrella” First Conditional?</li>
+        </ol>
+        <div id="readingAnswers" class="answer hidden">
+          <h3>Reading Answer Key</h3>
+          <p><strong>True / False:</strong> 1 T, 2 F, 3 T, 4 F, 5 T, 6 T, 7 F, 8 T.</p>
+          <p><strong>Comprehension:</strong> 1 Because he feels tired if he sleeps only five hours. 2 He will ask his teacher one question. 3 He charges it before he leaves home. 4 He will restart it. 5 He will take an umbrella. 6 He will play basketball. 7 He listens to quiet music. 8 He will feel more confident.</p>
+          <p><strong>Grammar noticing:</strong> Answers may vary. After <em>if</em>, the text uses present simple. Zero Conditional gives general facts/habits. First Conditional gives possible future actions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="speaking">
+      <div class="section-head"><div><div class="section-kicker">Speaking fluency</div><h2>Speaking Practice 1–3</h2></div></div>
+      <div class="section-body">
+        <h3>Speaking Practice 1: Quick Answers</h3>
+        <div class="student-box"><strong>Sentence starters:</strong> If I feel tired, I usually… • If I have time tomorrow, I will… • If it rains this weekend, I will… • If I don’t understand, I usually…</div>
+        <div class="grid-2">
+          <div class="card blue"><h4>Zero Conditional Questions</h4><ol>
+            <li>What happens if you eat too much chocolate?</li><li>What do you do if you feel stressed?</li><li>What happens if you don’t drink enough water?</li><li>What do you do if you are bored?</li><li>What happens if students arrive late?</li><li>What do you do if your phone battery is low?</li><li>What happens if you study every day?</li><li>What do you do if you feel sleepy in the afternoon?</li><li>What happens if people don’t exercise?</li><li>What do you do if you don’t understand a word in English?</li>
+          </ol></div>
+          <div class="card gold"><h4>First Conditional Questions</h4><ol>
+            <li>What will you do if you have free time this weekend?</li><li>What will you do if your friend invites you to a party?</li><li>What will you do if it rains tomorrow?</li><li>What will you do if you pass your next English test?</li><li>What will you do if your internet stops tonight?</li><li>What will you do if you wake up late tomorrow?</li><li>What will you buy if you save enough money?</li><li>What will you do if you feel nervous before an exam?</li><li>What will you do if you lose your phone?</li><li>What will you do if you learn English well?</li>
+          </ol></div>
+        </div>
+
+        <h3>Speaking Practice 2: Conditional Challenge Cards</h3>
+        <div class="grid-4">
+          <div class="activity-card"><span class="badge">1</span><strong>Phone at 2%</strong><p><b>Target:</b> First Conditional</p><p><b>Vocab:</b> battery dies, charge, call later</p><p><b>Task:</b> Say three things you will do if your phone dies.</p></div>
+          <div class="activity-card"><span class="badge">2</span><strong>No breakfast</strong><p><b>Target:</b> Zero Conditional</p><p><b>Vocab:</b> hungry, energy, concentrate</p><p><b>Task:</b> Explain what happens if you don’t eat breakfast.</p></div>
+          <div class="activity-card"><span class="badge">3</span><strong>Rainy Saturday</strong><p><b>Target:</b> First Conditional</p><p><b>Vocab:</b> umbrella, stay inside, cancel</p><p><b>Task:</b> Make a new plan if it rains on Saturday.</p></div>
+          <div class="activity-card"><span class="badge">4</span><strong>Class rule</strong><p><b>Target:</b> Zero Conditional</p><p><b>Vocab:</b> late, mark, rule</p><p><b>Task:</b> Describe three classroom rules using if.</p></div>
+          <div class="activity-card"><span class="badge">5</span><strong>Lost password</strong><p><b>Target:</b> Zero Conditional</p><p><b>Vocab:</b> password, log in, reset</p><p><b>Task:</b> Explain what happens if someone forgets a password.</p></div>
+          <div class="activity-card"><span class="badge">6</span><strong>Exam tomorrow</strong><p><b>Target:</b> First Conditional</p><p><b>Vocab:</b> revise, pass, celebrate</p><p><b>Task:</b> Say your study plan if you have an exam tomorrow.</p></div>
+          <div class="activity-card"><span class="badge">7</span><strong>Too much sugar</strong><p><b>Target:</b> Zero Conditional</p><p><b>Vocab:</b> sick, energy, healthy</p><p><b>Task:</b> Give health facts about sugar.</p></div>
+          <div class="activity-card"><span class="badge">8</span><strong>Free evening</strong><p><b>Target:</b> First Conditional</p><p><b>Vocab:</b> relax, meet, practice</p><p><b>Task:</b> Plan your evening if you finish early.</p></div>
+          <div class="activity-card"><span class="badge">9</span><strong>Screen freezes</strong><p><b>Target:</b> Zero Conditional</p><p><b>Vocab:</b> restart, screen, problem</p><p><b>Task:</b> Explain your usual technology solution.</p></div>
+          <div class="activity-card"><span class="badge">10</span><strong>Sunny weekend</strong><p><b>Target:</b> First Conditional</p><p><b>Vocab:</b> picnic, park, outside</p><p><b>Task:</b> Invite a friend and explain your plan.</p></div>
+          <div class="activity-card"><span class="badge">11</span><strong>Stress day</strong><p><b>Target:</b> Zero Conditional</p><p><b>Vocab:</b> stressed, breathe, music</p><p><b>Task:</b> Describe what you usually do when you are stressed.</p></div>
+          <div class="activity-card"><span class="badge">12</span><strong>Money saved</strong><p><b>Target:</b> First Conditional</p><p><b>Vocab:</b> save money, buy, plan</p><p><b>Task:</b> Say what you will buy if you save enough money.</p></div>
+          <div class="activity-card"><span class="badge">13</span><strong>Late bus</strong><p><b>Target:</b> First Conditional</p><p><b>Vocab:</b> miss, taxi, walk</p><p><b>Task:</b> Explain your plan if you miss the bus tomorrow.</p></div>
+          <div class="activity-card"><span class="badge">14</span><strong>Very cold weather</strong><p><b>Target:</b> Zero Conditional</p><p><b>Vocab:</b> coat, gloves, freeze</p><p><b>Task:</b> Describe what people do if it is very cold.</p></div>
+          <div class="activity-card"><span class="badge">15</span><strong>Friend needs help</strong><p><b>Target:</b> First Conditional</p><p><b>Vocab:</b> help, explain, send notes</p><p><b>Task:</b> Say how you will help if your friend asks you.</p></div>
+          <div class="activity-card"><span class="badge">16</span><strong>Daily English</strong><p><b>Target:</b> Zero Conditional</p><p><b>Vocab:</b> improve, practice, confidence</p><p><b>Task:</b> Explain what happens if students practice daily.</p></div>
+          <div class="activity-card"><span class="badge">17</span><strong>Invitation</strong><p><b>Target:</b> First Conditional</p><p><b>Vocab:</b> invite, accept, busy</p><p><b>Task:</b> Respond to a party invitation.</p></div>
+          <div class="activity-card"><span class="badge">18</span><strong>No sleep</strong><p><b>Target:</b> Zero Conditional</p><p><b>Vocab:</b> sleepy, focus, mood</p><p><b>Task:</b> Give three results of not sleeping enough.</p></div>
+          <div class="activity-card"><span class="badge">19</span><strong>New club</strong><p><b>Target:</b> First Conditional</p><p><b>Vocab:</b> join, meet, hobby</p><p><b>Task:</b> Say what club you will join if you have time.</p></div>
+          <div class="activity-card"><span class="badge">20</span><strong>Forgot homework</strong><p><b>Target:</b> Zero Conditional</p><p><b>Vocab:</b> homework, mark, excuse</p><p><b>Task:</b> Explain what happens in your school.</p></div>
+          <div class="activity-card"><span class="badge">21</span><strong>Travel abroad</strong><p><b>Target:</b> First Conditional</p><p><b>Vocab:</b> abroad, passport, suitcase</p><p><b>Task:</b> Say what you will do if you travel abroad.</p></div>
+          <div class="activity-card"><span class="badge">22</span><strong>Hot day</strong><p><b>Target:</b> Zero Conditional</p><p><b>Vocab:</b> temperature, sweat, water</p><p><b>Task:</b> Describe what people do when it is hot.</p></div>
+          <div class="activity-card"><span class="badge">23</span><strong>English success</strong><p><b>Target:</b> First Conditional</p><p><b>Vocab:</b> fluent, confidence, job</p><p><b>Task:</b> Say what you will do if your English becomes strong.</p></div>
+          <div class="activity-card"><span class="badge">24</span><strong>Broken Wi-Fi</strong><p><b>Target:</b> First Conditional</p><p><b>Vocab:</b> Wi-Fi, mobile data, message</p><p><b>Task:</b> Explain what you will do if the Wi-Fi breaks during class.</p></div>
+        </div>
+
+        <h3>Speaking Practice 3: Role Play</h3>
+        <div class="grid-2">
+          <div class="activity-card role-card"><h4>1. Planning a Weekend</h4><p><strong>Situation:</strong> Two friends want to make weekend plans.</p><p><strong>Student A:</strong> You want to go outside.</p><p><strong>Student B:</strong> You are worried about the weather.</p><p><strong>Useful phrases:</strong> If it rains, we will… / If it is sunny, we can…</p><p><strong>Target:</strong> First Conditional</p><p><strong>Extension:</strong> Make three backup plans.</p></div>
+          <div class="activity-card role-card"><h4>2. Giving Health Advice</h4><p><strong>Situation:</strong> One student feels tired and stressed.</p><p><strong>Student A:</strong> Explain your problem.</p><p><strong>Student B:</strong> Give advice using facts and habits.</p><p><strong>Useful phrases:</strong> If you sleep more, you feel… / If you drink water, you…</p><p><strong>Target:</strong> Zero Conditional</p><p><strong>Extension:</strong> Add one First Conditional promise.</p></div>
+          <div class="activity-card role-card"><h4>3. School Rules</h4><p><strong>Situation:</strong> A new student asks about class rules.</p><p><strong>Student A:</strong> You are new to the school.</p><p><strong>Student B:</strong> Explain the school rules.</p><p><strong>Useful phrases:</strong> If students are late, they… / If you forget homework, the teacher…</p><p><strong>Target:</strong> Zero Conditional</p><p><strong>Extension:</strong> Invent one funny school rule.</p></div>
+          <div class="activity-card role-card"><h4>4. Technology Problems</h4><p><strong>Situation:</strong> A student’s laptop and Wi-Fi are not working.</p><p><strong>Student A:</strong> Explain the problem.</p><p><strong>Student B:</strong> Give future solutions.</p><p><strong>Useful phrases:</strong> If your screen freezes, restart it. / If the Wi-Fi stops, I will…</p><p><strong>Target:</strong> Mixed Zero + First Conditional</p><p><strong>Extension:</strong> Add three emergency technology tips.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="writing">
+      <div class="section-head gold"><div><div class="section-kicker">Writing practice</div><h2>Writing Tasks</h2></div><button class="secondary no-print" onclick="toggleAnswer('writingModel')">Show / Hide Model and Rubric</button></div>
+      <div class="section-body">
+        <div class="grid-3">
+          <div class="card blue"><h3>Task 1</h3><p>Write <strong>8 Zero Conditional sentences</strong> about daily life.</p><p>Example: If I wake up late, I miss breakfast.</p><textarea></textarea></div>
+          <div class="card gold"><h3>Task 2</h3><p>Write <strong>8 First Conditional sentences</strong> about next weekend.</p><p>Example: If I have free time, I will meet my friends.</p><textarea></textarea></div>
+          <div class="card"><h3>Task 3</h3><p>Write a short paragraph: <strong>“If I have a perfect weekend…”</strong></p><p>Use at least 4 First Conditional sentences and 2 Zero Conditional sentences.</p><textarea></textarea></div>
+        </div>
+        <div class="checklist"><h3>Student Checklist</h3>
+          <label><input type="checkbox"> I used present simple after if.</label>
+          <label><input type="checkbox"> I used present simple for Zero Conditional results.</label>
+          <label><input type="checkbox"> I used will + base verb for First Conditional results.</label>
+          <label><input type="checkbox"> I used commas when the if-clause came first.</label>
+          <label><input type="checkbox"> My sentences are about real facts, habits, or possible future situations.</label>
+        </div>
+        <div id="writingModel" class="answer hidden">
+          <h3>Model Answer</h3>
+          <p><strong>If I have a perfect weekend, I will wake up early on Saturday.</strong> If I wake up early, I usually feel more energetic. If the weather is sunny, I will go to the park with my friends. If we have enough time, we will play basketball and take photos. If I get hungry, I usually buy a sandwich. On Sunday, if I finish my homework, I will watch a film. If my cousin visits us, we will cook dinner together. If I sleep early on Sunday night, I feel ready for Monday.</p>
+          <h3>Useful Phrases</h3><p>If I have time… • If the weather is nice… • If I finish early… • If I feel tired… • If I pass… • If my friend invites me…</p>
+          <h3>Teacher Feedback Rubric</h3>
+          <table><tr><th>Area</th><th>Excellent</th><th>Good</th><th>Needs work</th></tr>
+            <tr><td>Grammar</td><td>Correct Zero and First Conditional</td><td>1–2 small mistakes</td><td>Many tense mistakes</td></tr>
+            <tr><td>Meaning</td><td>Clear difference between facts and future</td><td>Mostly clear</td><td>Confusing meaning</td></tr>
+            <tr><td>Vocabulary</td><td>Good A2 words from the bank</td><td>Some useful words</td><td>Very basic or repeated words</td></tr>
+            <tr><td>Organization</td><td>Clear paragraph with connected ideas</td><td>Understandable</td><td>Sentences are disconnected</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="test">
+      <div class="section-head"><div><div class="section-kicker">Assessment</div><h2>25-Question Mini Test</h2></div><button class="secondary no-print" onclick="toggleAnswer('miniAnswers')">Show / Hide Answer Key</button></div>
+      <div class="section-body">
+        <h3>Part A: Choose the Correct Answer</h3>
+        <div id="miniQuiz">
+          <div class="question quiz-question" data-answer="B"><strong>1.</strong> If it ___ tomorrow, I will stay home.<div class="inline-options"><label><input name="m1" type="radio" value="A"> will rain</label><label><input name="m1" type="radio" value="B"> rains</label><label><input name="m1" type="radio" value="C"> rain</label></div></div>
+          <div class="question quiz-question" data-answer="A"><strong>2.</strong> If you heat water, it ___.<div class="inline-options"><label><input name="m2" type="radio" value="A"> boils</label><label><input name="m2" type="radio" value="B"> will boils</label><label><input name="m2" type="radio" value="C"> boil</label></div></div>
+          <div class="question quiz-question" data-answer="C"><strong>3.</strong> If she studies, she ___ pass.<div class="inline-options"><label><input name="m3" type="radio" value="A"> passes</label><label><input name="m3" type="radio" value="B"> will passes</label><label><input name="m3" type="radio" value="C"> will</label></div></div>
+          <div class="question quiz-question" data-answer="B"><strong>4.</strong> If I ___ tired, I drink tea.<div class="inline-options"><label><input name="m4" type="radio" value="A"> will be</label><label><input name="m4" type="radio" value="B"> am</label><label><input name="m4" type="radio" value="C"> be</label></div></div>
+          <div class="question quiz-question" data-answer="A"><strong>5.</strong> I will call you if I ___ time.<div class="inline-options"><label><input name="m5" type="radio" value="A"> have</label><label><input name="m5" type="radio" value="B"> will have</label><label><input name="m5" type="radio" value="C"> has</label></div></div>
+          <div class="question quiz-question" data-answer="heat"><strong>6.</strong> Complete: If you ___ ice, it melts.<input type="text" data-input-answer="heat"></div>
+          <div class="question quiz-question" data-answer="will take"><strong>7.</strong> Complete: If it rains, I ___ an umbrella.<input type="text" data-input-answer="will take"></div>
+          <div class="question quiz-question" data-answer="feel"><strong>8.</strong> Complete: If people don’t sleep, they ___ tired.<input type="text" data-input-answer="feel"></div>
+          <div class="question quiz-question" data-answer="is"><strong>9.</strong> Complete: If the weather ___ nice, we will go out.<input type="text" data-input-answer="is"></div>
+          <div class="question quiz-question" data-answer="improves"><strong>10.</strong> Complete: If a student practices every day, their English ___.<input type="text" data-input-answer="improves"></div>
+          <div class="question quiz-question" data-answer="A"><strong>16.</strong> If my phone battery dies, I will charge it.<div class="inline-options"><label><input name="m16" type="radio" value="A"> First Conditional</label><label><input name="m16" type="radio" value="B"> Zero Conditional</label></div></div>
+          <div class="question quiz-question" data-answer="B"><strong>17.</strong> If water gets cold enough, it freezes.<div class="inline-options"><label><input name="m17" type="radio" value="A"> First Conditional</label><label><input name="m17" type="radio" value="B"> Zero Conditional</label></div></div>
+          <div class="question quiz-question" data-answer="A"><strong>18.</strong> If I pass the exam, I will celebrate.<div class="inline-options"><label><input name="m18" type="radio" value="A"> First Conditional</label><label><input name="m18" type="radio" value="B"> Zero Conditional</label></div></div>
+          <div class="question quiz-question" data-answer="B"><strong>19.</strong> If I am stressed, I listen to music.<div class="inline-options"><label><input name="m19" type="radio" value="A"> First Conditional</label><label><input name="m19" type="radio" value="B"> Zero Conditional</label></div></div>
+          <div class="question quiz-question" data-answer="A"><strong>20.</strong> If we finish early, we will play a game.<div class="inline-options"><label><input name="m20" type="radio" value="A"> First Conditional</label><label><input name="m20" type="radio" value="B"> Zero Conditional</label></div></div>
+        </div>
+        <div class="btn-row"><button onclick="checkMixedQuiz('miniQuiz','miniResult')">Check Auto-Scored Questions</button><button class="ghost" onclick="resetQuiz('miniQuiz','miniResult')">Reset</button></div><div id="miniResult" class="result"></div>
+        <h3>Part C: Correct the Mistake</h3>
+        <ol start="11"><li>If it will rain, I will stay home.</li><li>If he study, he will pass.</li><li>If people don’t eat, they will hungry.</li><li>If I will see her, I will say hello.</li><li>If you press this button, it will starts.</li></ol>
+        <h3>Part E: Write Your Own Sentences</h3>
+        <ol start="21"><li>Write one Zero Conditional sentence about health.</li><li>Write one First Conditional sentence about tomorrow.</li><li>Write one Zero Conditional sentence about school.</li><li>Write one First Conditional sentence about technology.</li><li>Write one sentence with the result clause first.</li></ol>
+        <h3>Score Guide</h3>
+        <table><tr><th>Score</th><th>Meaning</th><th>Teacher interpretation</th></tr><tr><td>20–25</td><td>Excellent</td><td>Student can use both forms with good control. Move to freer speaking and mixed conditionals later.</td></tr><tr><td>15–19</td><td>Good, but review mistakes</td><td>Student understands meaning but needs accuracy practice.</td></tr><tr><td>10–14</td><td>Needs more practice</td><td>Re-teach form and contrast with many oral drills.</td></tr><tr><td>0–9</td><td>Review the lesson again</td><td>Student likely needs simpler examples and guided sentence building.</td></tr></table>
+        <div id="miniAnswers" class="answer hidden"><strong>Answer key:</strong><p>1 rains, 2 boils, 3 will, 4 am, 5 have, 6 heat, 7 will take, 8 feel/get, 9 is, 10 improves, 11 If it rains, I will stay home. 12 If he studies, he will pass. 13 If people don’t eat, they get hungry. 14 If I see her, I will say hello. 15 If you press this button, it starts. 16 First, 17 Zero, 18 First, 19 Zero, 20 First. 21–25: answers vary; check form and meaning.</p></div>
+      </div>
+    </section>
+
+    <section id="project">
+      <div class="section-head gold"><div><div class="section-kicker">Final production</div><h2>Production Task: My If-Life Plan</h2></div></div>
+      <div class="section-body">
+        <div class="student-box"><strong>Task:</strong> Create a mini poster or short speech using <strong>5 Zero Conditional sentences</strong> about your habits/rules and <strong>5 First Conditional sentences</strong> about your future plans.</div>
+        <h3>Planning Table</h3>
+        <table><tr><th>My habits/rules: Zero Conditional</th><th>My future plans: First Conditional</th></tr>
+          <tr><td>If I feel tired, I...</td><td>If I have time this weekend, I will...</td></tr><tr><td>If I wake up late, I...</td><td>If I pass my next test, I will...</td></tr><tr><td>If I feel stressed, I...</td><td>If the weather is nice, I will...</td></tr><tr><td>If I don’t understand English, I...</td><td>If my friend calls me, I will...</td></tr><tr><td>If I study every day, I...</td><td>If I save money, I will...</td></tr>
+        </table>
+        <h3>Model Speech</h3>
+        <div class="callout gold">My If-Life Plan is simple. If I wake up early, I feel calm. If I eat breakfast, I have more energy. If I feel stressed, I listen to music. If I practice English every day, I improve. If I go to bed late, I feel tired. This weekend, if the weather is nice, I will play basketball. If I finish my homework, I will watch a film. If my friend calls me, I will meet him. If I save enough money, I will buy new headphones. If I pass my English test, I will celebrate with my family.</div>
+        <div class="grid-2"><div class="card blue"><h3>Presentation Checklist</h3><ul><li>I used 10 if-sentences.</li><li>I used 5 Zero Conditional sentences.</li><li>I used 5 First Conditional sentences.</li><li>I spoke clearly and slowly.</li><li>I gave real examples from my life.</li></ul></div><div class="card gold"><h3>Peer Feedback Form</h3><ul><li>One sentence I liked: __________</li><li>One strong grammar point: __________</li><li>One small correction: __________</li><li>One interesting idea: __________</li></ul></div></div>
+      </div>
+    </section>
+
+    <section id="teacher">
+      <div class="section-head"><div><div class="section-kicker">Teacher guidance</div><h2>Teacher Notes</h2></div></div>
+      <div class="section-body">
+        <div class="grid-2">
+          <div class="teacher-box"><h3>Lesson Timing</h3><ul><li>Warm-up: 8–10 min</li><li>Discovery: 10–12 min</li><li>Grammar explanation: 12–15 min</li><li>Controlled practice: 25–30 min</li><li>Reading: 15–18 min</li><li>Speaking tasks: 20–25 min</li><li>Writing/project or mini test: 15–20 min</li></ul><p>For a 75-minute lesson, shorten Practice 3 and assign the project as homework. For a 90-minute lesson, include the role plays.</p></div>
+          <div class="teacher-box"><h3>How to Teach Each Stage</h3><ol><li>Start with real-life questions before rules.</li><li>Put two examples on the board: one always true, one future.</li><li>Ask students to underline verbs after <em>if</em>.</li><li>Drill the form orally: “If it rains, I will stay home.”</li><li>Move quickly from controlled practice to speaking.</li></ol></div>
+          <div class="teacher-box"><h3>What to Board</h3><p><strong>Zero:</strong> If + present simple, present simple = facts/habits/rules.</p><p><strong>First:</strong> If + present simple, will + base verb = real future possibility.</p><p><strong>Do not board too much at once.</strong> A2 students need clean contrast.</p></div>
+          <div class="teacher-box"><h3>How to Correct Students</h3><ul><li>Use recasts: “If it rains, I will stay home.”</li><li>Use finger correction for verb forms.</li><li>Mark W/P/B on the board: W = will after if, P = present simple error, B = base verb error.</li><li>Praise meaning first, then correct form.</li></ul></div>
+          <div class="teacher-box"><h3>Simple Difference Explanation</h3><p><strong>Zero:</strong> “This happens every time or usually.”</p><p><strong>First:</strong> “This may happen in the future.”</p><p>Use one pair: <em>If I drink coffee at night, I can’t sleep</em> vs. <em>If I drink coffee tonight, I won’t sleep.</em></p></div>
+          <div class="teacher-box"><h3>Mistakes to Listen For</h3><ul><li>If it <strong>will rain</strong>...</li><li>She <strong>study</strong>...</li><li>will <strong>eats</strong>...</li><li>they <strong>will tired</strong>...</li><li>comma missing after if-clause</li><li>using First Conditional for general truths</li></ul></div>
+          <div class="teacher-box"><h3>Extend for Strong A2/B1</h3><ul><li>Add <em>might</em>: If it rains, I might stay home.</li><li>Add imperatives: If you feel sick, call a doctor.</li><li>Add <em>unless</em>: Unless I finish, I won’t go out.</li><li>Ask students to give reasons after each answer.</li></ul></div>
+          <div class="teacher-box"><h3>Simplify for Weaker A1/A2</h3><ul><li>Use only one context first: weather.</li><li>Give sentence frames: If it rains, I...</li><li>Use pictures or gestures.</li><li>Accept short answers, then reformulate.</li><li>Do oral repetition before written practice.</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="board-plan">
+      <div class="section-head gold"><div><div class="section-kicker">Ready-to-copy board</div><h2>Board Plan</h2></div></div>
+      <div class="section-body">
+        <div class="grid-2">
+          <div class="card blue"><h3>Zero Conditional</h3><p><strong>If + present simple, present simple</strong></p><p><strong>Use:</strong> facts, habits, rules.</p><ul><li>If you heat water, it boils.</li><li>If I am tired, I drink coffee.</li><li>If students practice, they improve.</li></ul></div>
+          <div class="card gold"><h3>First Conditional</h3><p><strong>If + present simple, will + base verb</strong></p><p><strong>Use:</strong> real future possibility.</p><ul><li>If it rains tomorrow, I will stay home.</li><li>If I pass the test, I will celebrate.</li><li>If we finish early, we will play a game.</li></ul></div>
+        </div>
+        <h3>Common Corrections</h3><table><tr><th>Wrong</th><th>Correct</th></tr><tr><td>If it will rain, I will stay home.</td><td>If it rains, I will stay home.</td></tr><tr><td>If she study, she will pass.</td><td>If she studies, she will pass.</td></tr><tr><td>If I am hungry, I will eats.</td><td>If I am hungry, I will eat.</td></tr><tr><td>If you heat ice, it will melts.</td><td>If you heat ice, it melts.</td></tr></table>
+      </div>
+    </section>
+
+    <section id="homework">
+      <div class="section-head"><div><div class="section-kicker">60 minutes</div><h2>Homework Pack</h2></div><button class="secondary no-print" onclick="toggleAnswer('hwAnswers')">Show / Hide Homework Answer Key</button></div>
+      <div class="section-body">
+        <h3>Homework Plan</h3><table><tr><th>Task</th><th>Time</th><th>Instructions</th></tr><tr><td>Vocabulary review</td><td>10 min</td><td>Choose 15 words from the vocabulary bank and write one example sentence for 5 of them.</td></tr><tr><td>Grammar practice</td><td>15 min</td><td>Complete 20 sentences below.</td></tr><tr><td>Mistake correction</td><td>10 min</td><td>Correct 10 incorrect sentences.</td></tr><tr><td>Short reading</td><td>10 min</td><td>Read the short text and answer 5 questions.</td></tr><tr><td>Writing</td><td>10 min</td><td>Write one short paragraph about your next weekend.</td></tr><tr><td>Speaking recording</td><td>5 min</td><td>Record yourself answering 5 conditional questions.</td></tr></table>
+        <h3>A. 20 Sentence Completion Questions</h3><ol>
+          <li>If I ______ tired, I drink tea.</li><li>If it ______ tomorrow, I will take an umbrella.</li><li>If you ______ water, it boils.</li><li>If she ______ hard, she will pass.</li><li>If people ______ too much sugar, they feel sick.</li><li>If my battery ______, I will charge my phone.</li><li>If students ______ every day, they improve.</li><li>If I ______ free this weekend, I will visit my cousin.</li><li>If my screen ______, I restart the computer.</li><li>If we ______ early tomorrow, we will catch the bus.</li><li>If I ______ breakfast, I feel hungry.</li><li>If the weather ______ sunny, we will play football.</li><li>If people don’t sleep, they ______ tired.</li><li>If I ______ my homework, I will send it.</li><li>If the Wi-Fi ______, I will use mobile data.</li><li>If you mix yellow and blue, you ______ green.</li><li>If I feel stressed, I ______ to music.</li><li>If he ______ me later, I will answer.</li><li>If it is cold, people ______ coats.</li><li>If I pass my exam, I ______ celebrate.</li>
+        </ol>
+        <h3>B. 10 Mistake Correction Questions</h3><ol>
+          <li>If it will snow, I will stay inside.</li><li>If she study, she improves.</li><li>If I am tired, I will sleeps.</li><li>If people don’t drink water, they will thirsty.</li><li>I will help you if I will have time.</li><li>If the weather is hot people drink water.</li><li>If you press this button, it will starts.</li><li>If I see him tomorrow, I tell him.</li><li>If he forgets breakfast, he feel hungry.</li><li>If we will finish early, we will play a game.</li>
+        </ol>
+        <h3>C. Short Reading Task</h3><p>Mina wants to have a better week. If she sleeps late, she feels tired at school. If she eats breakfast, she has more energy. Tomorrow, if she wakes up early, she will review her vocabulary. If it rains, she will take the bus. If the Wi-Fi stops, she will study from her book. If she finishes her homework before dinner, she will call her friend. Mina thinks small habits are important. If students practice a little every day, they improve.</p>
+        <ol><li>What happens if Mina sleeps late?</li><li>What happens if she eats breakfast?</li><li>What will she do if she wakes up early tomorrow?</li><li>What will she do if it rains?</li><li>Why are small habits important?</li></ol>
+        <h3>D. Writing Task</h3><p>Write 80–100 words: <strong>“If I have a good weekend…”</strong> Use at least 4 First Conditional sentences and 2 Zero Conditional sentences.</p>
+        <h3>E. Speaking Recording Task</h3><p>Record yourself answering these questions. Try to speak for 45–60 seconds total.</p><ol><li>What do you do if you feel stressed?</li><li>What happens if you don’t sleep enough?</li><li>What will you do if you have free time tomorrow?</li><li>What will you do if your phone battery dies?</li><li>What will you do if you pass your next English test?</li></ol>
+        <h3>Self-Reflection Checklist</h3><div class="checklist"><label><input type="checkbox"> I can explain Zero Conditional.</label><label><input type="checkbox"> I can explain First Conditional.</label><label><input type="checkbox"> I remembered: no will after if.</label><label><input type="checkbox"> I used will + base verb correctly.</label><label><input type="checkbox"> I can speak about real future possibilities.</label></div>
+        <div id="hwAnswers" class="answer hidden"><h3>Homework Answer Key</h3><p><strong>A:</strong> 1 am/feel, 2 rains, 3 heat, 4 studies, 5 eat, 6 dies, 7 practice, 8 am, 9 freezes, 10 leave, 11 miss, 12 is, 13 get/feel, 14 finish, 15 stops, 16 get, 17 listen, 18 calls, 19 wear, 20 will.</p><p><strong>B:</strong> 1 If it snows, I will stay inside. 2 If she studies, she improves. 3 If I am tired, I sleep/rest. 4 If people don’t drink water, they get thirsty. 5 I will help you if I have time. 6 If the weather is hot, people drink water. 7 If you press this button, it starts. 8 If I see him tomorrow, I will tell him. 9 If he forgets breakfast, he feels hungry. 10 If we finish early, we will play a game.</p><p><strong>C:</strong> 1 She feels tired at school. 2 She has more energy. 3 She will review her vocabulary. 4 She will take the bus. 5 Because if students practice a little every day, they improve.</p></div>
+      </div>
+    </section>
+
+    <footer class="footer">Complete offline ESL lesson file • If Clauses Type 0 and Type 1 • A2</footer>
+  </main>
+
+  <script>
+    function toggleAnswer(id){
+      const el=document.getElementById(id);
+      if(el){el.classList.toggle('hidden');}
+    }
+    function togglePanel(id){
+      const el=document.getElementById(id);
+      if(el){el.classList.toggle('open');}
+    }
+    function checkQuiz(containerId,resultId){
+      const box=document.getElementById(containerId);
+      const questions=[...box.querySelectorAll('.quiz-question')];
+      let score=0;
+      questions.forEach(q=>{
+        q.style.borderColor='#e1e9f3';
+        const selected=q.querySelector('input[type="radio"]:checked');
+        if(selected && selected.value===q.dataset.answer){score++;q.style.borderColor='#1f9d55';}
+        else{q.style.borderColor='#d64545';}
+      });
+      const result=document.getElementById(resultId);
+      result.classList.add('show');
+      result.innerHTML='Score: '+score+' / '+questions.length+' — '+feedback(score,questions.length);
+    }
+    function checkMixedQuiz(containerId,resultId){
+      const box=document.getElementById(containerId);
+      const questions=[...box.querySelectorAll('.quiz-question')];
+      let score=0;
+      questions.forEach(q=>{
+        q.style.borderColor='#e1e9f3';
+        const radio=q.querySelector('input[type="radio"]:checked');
+        const text=q.querySelector('input[type="text"]');
+        let correct=false;
+        if(radio){correct=radio.value===q.dataset.answer;}
+        if(text){
+          const accepted=(text.dataset.inputAnswer||q.dataset.answer||'').toLowerCase().split('|').map(x=>x.trim());
+          const val=text.value.trim().toLowerCase();
+          correct=accepted.includes(val);
+        }
+        if(correct){score++;q.style.borderColor='#1f9d55';}
+        else{q.style.borderColor='#d64545';}
+      });
+      const result=document.getElementById(resultId);
+      result.classList.add('show');
+      result.innerHTML='Auto-scored result: '+score+' / '+questions.length+' — '+feedback(score,questions.length)+'<br><small>Questions 11–15 and 21–25 are teacher/self-checked.</small>';
+    }
+    function feedback(score,total){
+      const p=score/total;
+      if(p>=.86)return 'Excellent control. Great work!';
+      if(p>=.70)return 'Good. Review the red items and try again.';
+      if(p>=.50)return 'Some understanding, but more practice is needed.';
+      return 'Review the grammar table and repeat the activity slowly.';
+    }
+    function resetQuiz(containerId,resultId){
+      const box=document.getElementById(containerId);
+      box.querySelectorAll('input[type="radio"]').forEach(i=>i.checked=false);
+      box.querySelectorAll('input[type="text"]').forEach(i=>i.value='');
+      box.querySelectorAll('.quiz-question').forEach(q=>q.style.borderColor='#e1e9f3');
+      const result=document.getElementById(resultId);
+      if(result){result.classList.remove('show');result.innerHTML='';}
+    }
+    function checkMatching(containerId,resultId){
+      const box=document.getElementById(containerId);
+      const selects=[...box.querySelectorAll('select')];
+      let score=0;
+      selects.forEach(s=>{
+        s.style.borderColor='#cfd9e7';
+        if(s.value===s.dataset.answer){score++;s.style.borderColor='#1f9d55';}
+        else{s.style.borderColor='#d64545';}
+      });
+      const result=document.getElementById(resultId);
+      result.classList.add('show');
+      result.innerHTML='Matching score: '+score+' / '+selects.length+' — '+feedback(score,selects.length);
+    }
+    function resetMatching(containerId,resultId){
+      const box=document.getElementById(containerId);
+      box.querySelectorAll('select').forEach(s=>{s.value='';s.style.borderColor='#cfd9e7';});
+      const result=document.getElementById(resultId);
+      if(result){result.classList.remove('show');result.innerHTML='';}
+    }
+    const progressItems=[...document.querySelectorAll('.progress-item')];
+    function loadProgress(){
+      progressItems.forEach(item=>{
+        const key='ifLesson_'+item.dataset.key;
+        item.checked=localStorage.getItem(key)==='1';
+        item.addEventListener('change',()=>{localStorage.setItem(key,item.checked?'1':'0');updateProgress();});
+      });
+      updateProgress();
+    }
+    function updateProgress(){
+      const done=progressItems.filter(i=>i.checked).length;
+      const total=progressItems.length;
+      document.getElementById('progressText').textContent=done+' / '+total+' stages complete';
+      document.getElementById('progressFill').style.width=(done/total*100)+'%';
+    }
+    function resetProgress(){
+      progressItems.forEach(item=>{item.checked=false;localStorage.removeItem('ifLesson_'+item.dataset.key);});
+      updateProgress();
+    }
+    document.addEventListener('DOMContentLoaded',loadProgress);
+  </script>
+</body>
+</html>
